@@ -47,7 +47,7 @@ async function checkSite(siteId) {
         site,
         loop,
         dates: availableDates,
-        url: `https://www.recreation.gov/campsiteDetails.do?contractCode=NRSO&siteId=${siteId}`,
+        url: `https://www.recreation.gov/camping/campsites/${siteId}`,git add
       })
       console.log(
         `Notified for site ${siteId} on dates: ${availableDates.join(", ")}`
