@@ -6,7 +6,8 @@ A Node.js app to monitor campsite availability and send SMS notifications. Deplo
 
 - Configurable list of campsite IDs to watch
 - Checks every 5 minutes for availability
-- Sends SMS when a site becomes available (no email)
+- Sends SMS when a site becomes available (optional)
+- Sends email when a site becomes available (optional)
 - Uses Redis to avoid duplicate notifications, even across restarts
 - Easy Heroku deployment
 
@@ -35,7 +36,15 @@ See `.env.example` for all required variables:
 
 - `SITE_IDS`: Comma-separated list of campsite IDs
 - `NOTIFY_PHONE`: Phone number to notify (E.164 format, e.g. +15555555555)
-- `TWILIO_SID`/`TWILIO_AUTH`/`TWILIO_FROM`: Twilio SMS credentials
+- `TWILIO_SID`/`TWILIO_AUTH`/`TWILIO_FROM`: Twilio SMS credentials (optional)
+- `EMAIL_ENABLED`: Set to `true` to enable email notifications (optional)
+- `EMAIL_HOST`: SMTP server host (e.g. smtp.gmail.com) (required if EMAIL_ENABLED)
+- `EMAIL_PORT`: SMTP server port (default: 587) (optional)
+- `EMAIL_SECURE`: Set to `true` for TLS/SSL (default: false) (optional)
+- `EMAIL_USER`: SMTP username/email (required if EMAIL_ENABLED)
+- `EMAIL_PASS`: SMTP password or app-specific password (required if EMAIL_ENABLED)
+- `EMAIL_FROM`: Email address to send from (required if EMAIL_ENABLED)
+- `EMAIL_TO`: Email address to send to (required if EMAIL_ENABLED)
 - `REDISCLOUD_URL` or `REDIS_URL`: Redis connection string (optional for local, set automatically by Heroku Redis/RedisCloud)
 
 ## Redis for Notification Tracking
@@ -77,9 +86,13 @@ See `.env.example` for all required variables:
 
 ## Notes
 
-- The app uses Redis to persist notification history, so you won't get duplicate SMS for the same site/date even after restarts or redeploys.
+- The app uses Redis to persist notification history, so you won't get duplicate SMS/email for the same site/date even after restarts or redeploys.
 - For local development, make sure Docker Desktop is running and Redis is started with `docker compose up -d`.
-- For Twilio, you need a free or paid account and a verified sending number.
+- For Twilio SMS, you need a free or paid account and a verified sending number.
+- For email notifications, you can use any SMTP server (Gmail, SendGrid, Mailgun, etc.).
+  - For Gmail, you'll need to use an [app-specific password](https://support.google.com/accounts/answer/185833).
+  - Example Gmail config: `EMAIL_HOST=smtp.gmail.com`, `EMAIL_PORT=587`, `EMAIL_SECURE=false`
+- Both SMS and email notifications are optional and can be enabled independently or together.
 
 ## License
 
